@@ -10,8 +10,8 @@ e implementar experimentalmente uma pequena evolução baseada em evidências.
 
 ### Integrantes
 
-- Layon
-- Hellen
+- Layon Fonseca Martins - 24.2.8124
+- Hellen Marques Aquino - 23.1.8154
 
 ## Projeto analisado
 
