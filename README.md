@@ -62,136 +62,91 @@ e não elimina todas as condições de concorrência.
 
 ## Executar a intervenção
 
-### Preparação
+### 1. Obter o código e instalar as dependências
 
-Utilizamos Linux e o modo **Dev server nobuild**. Esse modo lê o código do
-checkout e utiliza a distribuição instalada do Meteor, sem gerar um bundle
-completo da aplicação. Não é um modo de implantação em produção.
-
-A branch local que reúne a entrega é `entrega/tp-final`. Após sua publicação
-no fork, o clone pode ser obtido com:
+Utilizamos Linux e o modo **Dev server nobuild**, que executa o código-fonte
+sem gerar um bundle completo. São necessários Git, Bash, ferramentas de
+compilação e as versões de Node.js, npm e Meteor selecionadas pelo projeto.
 
 ```bash
-git clone --branch entrega/tp-final https://github.com/LayonFMartins/wekan.git
+git clone https://github.com/LayonFMartins/wekan.git
 cd wekan
+bash build.sh
 ```
 
-Na raiz do clone, prepare o ambiente de ferramentas:
+No menu, selecione **Setup → Install dependencies**. A instalação pode solicitar
+permissão de administrador e realizar downloads. Não selecione as opções de
+release ou publicação para executar o trabalho.
+
+> Antes da integração da PR, utilize a versão em revisão: a clonagem padrão
+> obtém a `main`, que só terá a intervenção após o merge.
+
+### 2. Iniciar a aplicação
+
+Após instalar as dependências, execute os comandos abaixo na raiz do clone,
+em um terminal Bash. Eles usam o launcher versionado do projeto, não o script
+particular do nosso computador. As portas `3000` e `3001` devem estar livres.
 
 ```bash
 mkdir -p .tools/tmp
 export TMPDIR="$PWD/.tools/tmp"
 source releases/tools-env.sh
-```
+export SWC_NATIVE_BINDING_CACHE="$HOME/.cache/wekan-swc"
 
-São necessários as dependências npm e o Meteor da versão indicada em
-`.meteor/release`. Para uma instalação nova, siga **Setup → Install dependencies**
-no menu `bash build.sh` e a [documentação do Dev server nobuild](docs/DeveloperDocs/Dev-server-nobuild.md).
-As ferramentas locais ficam em `.tools/`, que não acompanha o Git. A preparação
-pode exigir downloads e recursos de compilação; não executamos novamente esse
-bootstrap em uma máquina limpa para validar este README.
-
-### Inicialização com limites de recursos
-
-No Linux com sessão de usuário do systemd, o comando abaixo reproduz os limites
-utilizados em nosso ambiente, sem depender do script local não versionado.
-Execute após preparar as ferramentas e carregar `releases/tools-env.sh`.
-As portas `3000` e `3001` devem estar livres; não inicie duas instâncias nelas.
-
-```bash
-systemd-run --user --unit=wekan-tp --collect \
-  -p "WorkingDirectory=$PWD" \
-  -p MemoryHigh=3G -p MemoryMax=3500M -p MemorySwapMax=512M \
-  -p OOMPolicy=stop -p CPUQuota=100% -p TasksMax=512 -p Nice=10 \
-  -p RuntimeMaxSec=30min -p TimeoutStopSec=20s \
-  /usr/bin/env "PATH=$PATH" "TMPDIR=$TMPDIR" \
-  "METEOR_WAREHOUSE_DIR=${METEOR_WAREHOUSE_DIR:-$HOME/.meteor}" \
-  SANDBOX=true "SWC_NATIVE_BINDING_CACHE=$HOME/.cache/wekan-swc" \
-  ROOT_URL=http://localhost:3000 BIND_IP=127.0.0.1 \
-  NODE_OPTIONS=--max-old-space-size=2048 \
+systemd-run --user --scope \
+  -p MemoryHigh=3G -p MemoryMax=3500M -p MemorySwapMax=512M -p CPUQuota=100% \
+  env NODE_OPTIONS=--max-old-space-size=2048 \
   RAYON_NUM_THREADS=1 TOKIO_WORKER_THREADS=1 UV_THREADPOOL_SIZE=2 \
-  LANG=en_US.UTF-8 node scripts/dev-source/start.cjs --port 3000
+  node scripts/dev-source/start.cjs --port 3000
 ```
 
-Para acompanhar a inicialização:
+O comando mantém a aplicação no terminal e limita o consumo de recursos no
+Linux com systemd de usuário. Aguarde **Ready** e acesse **http://localhost:3000**.
+Para encerrar a aplicação e seu banco de desenvolvimento, pressione **Ctrl+C**.
+Os dados permanecem em `.tools/dev-source/3000/`.
 
-```bash
-journalctl --user -u wekan-tp -f
-```
+Para outros ambientes, consulte a [documentação de execução do projeto](docs/DeveloperDocs/Dev-server-nobuild.md).
+A instalação inicial pode consumir recursos elevados; os limites acima se
+aplicam à execução, não à instalação. Validamos a aplicação no ambiente descrito,
+mas não repetimos toda a instalação em uma máquina limpa.
 
-Após aparecer `Ready`, acesse **http://localhost:3000**. A aplicação usa o banco
-de desenvolvimento na porta `3001`, com dados em `.tools/dev-source/3000/`.
-O serviço é encerrado automaticamente após 30 minutos. Para parar antes:
+### 3. Conferir a evolução
 
-```bash
-systemctl --user stop wekan-tp
-```
+Entre na aplicação e, em um cartão de teste, crie uma checklist com um item
+que tenha prazo e responsável. Abra **Editar como texto**, altere o título
+e selecione **Review changes**. A prévia informa as remoções e seus efeitos;
+escolha **Confirm changes**, **Back to editing** ou **Cancelar**.
 
-O encerramento não apaga os dados. Em sistemas sem systemd de usuário, consulte
-o modo de inicialização da documentação do projeto e estabeleça limites
-adequados antes de executar. No computador utilizado, tentativas anteriores
-provocaram pressão de memória; não recomendamos iniciar uma compilação completa
-ou remover os limites sem avaliar os recursos disponíveis.
+Os novos controles podem aparecer em inglês na interface portuguesa, pois
+seguimos a orientação de adicionar mensagens ao catálogo-fonte inglês.
 
-### Observar a melhoria
+## Executar os testes
 
-Em um cartão de teste, crie uma checklist e configure prazo e responsável em
-um item. Abra **Editar como texto**, altere seu título e selecione
-**Review changes**. A prévia mostra o impacto antes de **Confirm changes**;
-também é possível escolher **Back to editing** ou **Cancelar**.
-
-As mensagens novas estão no catálogo-fonte inglês, conforme o fluxo de
-contribuição do projeto, e podem aparecer em inglês na interface portuguesa.
-Utilize dados de teste, não informações sensíveis ou quadros de produção.
-
-## Testes e resultados
-
-Com as ferramentas preparadas, execute na raiz do clone:
-
-```bash
-node tests/run-node-suites.cjs checklist devSource
-```
-
-Na preparação dos commits, executamos **21 suítes focadas, sem falhas**:
-18 de checklist e três do carregador local.
-
-Para executar a regressão no navegador, mantenha a aplicação e seu banco de
-desenvolvimento ativos. Em outro terminal, carregue `releases/tools-env.sh` e
-informe o executável do Chrome instalado. Exemplo do ambiente utilizado:
+Em outro terminal Bash, na raiz do clone, execute:
 
 ```bash
 source releases/tools-env.sh
+node tests/run-node-suites.cjs checklist devSource
+```
+
+Para a regressão no navegador, mantenha a aplicação em execução e informe
+o caminho do Chrome instalado. Neste exemplo, substitua o valor se necessário:
+
+```bash
 CHROMIUM_PATH=/opt/google/chrome/chrome npm run test:e2e:checklist-preview
 ```
 
-`WEKAN_BASE_URL` e `WEKAN_MONGO_URL` permitem selecionar outro ambiente de teste.
-Os padrões são `http://localhost:3000` e `mongodb://127.0.0.1:3001/meteor`.
-O teste cria fixtures próprias, verifica dados no banco e as remove ao terminar.
-Não execute contra um ambiente de produção.
+O teste usa por padrão a aplicação em `http://localhost:3000` e o banco em
+`mongodb://127.0.0.1:3001/meteor`. Cria e remove seus próprios dados de teste;
+não deve ser executado contra produção.
 
-A regressão passou no Chrome, incluindo revisão/cancelamento sem gravações,
-preservação de identidade e metadados ao reordenar, prévia desatualizada,
-substituição confirmada e recusa de permissão. Não executamos a suíte completa
-do WeKan nem os testes em Firefox/WebKit. Os limites estão detalhados no
-[registro da implementação](06-implementacao/implementacao.md).
+Executamos **21 suítes focadas sem falhas** e a regressão passou no Chrome.
+Não executamos a suíte completa do WeKan nem os testes em Firefox/WebKit.
+Os detalhes e limites estão no [registro da implementação](06-implementacao/implementacao.md).
 
-## Organização dos commits e revisão
+## Evidências e uso de IA
 
-Na branch `entrega/tp-final`, separamos:
-
-- `495e117645`: funcionalidade da prévia, testes e documentação técnica.
-- `f093be1397`: correções do carregador para o ambiente de desenvolvimento.
-- `9ce9810b19`: materiais e evidências acadêmicas copiados de `Salvo`.
-
-A PR no nosso fork e a revisão pela outra integrante ainda estão pendentes.
-Uma eventual PR ao projeto original deve partir de uma branch limpa e conter
-somente a funcionalidade, sem os materiais acadêmicos, este README adaptado
-ou as correções locais do carregador.
-
-## Pendências da entrega
-
-- Concluir a revisão dos artefatos pela dupla e registrá-la na PR.
-- Preparar os slides e disponibilizar seu link.
-
-O uso de IA está registrado em [08-ia/ia.md](08-ia/ia.md). Mantemos a
-responsabilidade por conferir as fontes e compreender os resultados apresentados.
+Reunimos a comparação antes/depois e as capturas em
+[05-evolucao](05-evolucao/evolucao.md). Registramos os principais usos de IA em
+[08-ia](08-ia/ia.md), mantendo nossa responsabilidade por conferir as fontes
+e compreender os resultados apresentados.
