@@ -115,18 +115,18 @@ como demonstrações da mesma regra de substituição e da nova etapa de revisã
 
 ## 4. Evidências técnicas
 
-Os caminhos são relativos à raiz do clone. Os links locais pressupõem a
-disposição `eng-1/Salvo` e `eng-1/tp/wekan`.
+Os caminhos são relativos à raiz do clone. Os links locais apontam para os
+arquivos de código neste repositório.
 Para o handler e o template anteriores, apontamos ao commit-base no fork;
 os arquivos locais já contêm a prévia implementada.
 
 | Evidência                                                                                                                                                                                                              | Conclusão sustentada                                                                                                                                                         |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [models/lib/checklistItemsAsText.js](../../tp/wekan/models/lib/checklistItemsAsText.js), `planChecklistItemsTextUpdate`                                                                                                | A igualdade exata de título mantém o ID; títulos sem correspondência entram em `insert`; itens antigos não correspondidos entram em `remove`                                 |
+| [models/lib/checklistItemsAsText.js](../models/lib/checklistItemsAsText.js), `planChecklistItemsTextUpdate` | A igualdade exata de título mantém o ID; títulos sem correspondência entram em `insert`; itens antigos não correspondidos entram em `remove` |
 | [Handler anterior em checklists.js](https://github.com/LayonFMartins/wekan/blob/fd37e7984373671c3bb33da95b1f058af2574d26/client/components/cards/checklists.js), evento `submit .js-edit-checklist-items-as-text-form` | O plano era aplicado por atualização, inserção e remoção; novos itens recebiam título, estado, checklist, cartão e ordem, sem copiar prazo e responsável do item substituído |
 | [Template anterior em checklists.jade](https://github.com/LayonFMartins/wekan/blob/fd37e7984373671c3bb33da95b1f058af2574d26/client/components/cards/checklists.jade), template `editChecklistItemsAsTextPopup`         | O formulário apresentava texto, Salvar e fechar, sem prévia das operações, conforme E03                                                                                      |
-| [models/checklistItems.js](../../tp/wekan/models/checklistItems.js), `dueAt`, `assigneeId` e `setTitle`                                                                                                                | Prazo e responsável são campos dos itens; a edição individual de título usa atualização do documento, não o planejamento por texto                                           |
-| [tests/checklistItemsAsText.test.cjs](../../tp/wekan/tests/checklistItemsAsText.test.cjs)                                                                                                                              | Os testes cobrem manutenção de identidade, duplicatas e o caso em que alteração do título gera remoção e inserção                                                            |
+| [models/checklistItems.js](../models/checklistItems.js), `dueAt`, `assigneeId` e `setTitle` | Prazo e responsável são campos dos itens; a edição individual de título usa atualização do documento, não o planejamento por texto |
+| [tests/checklistItemsAsText.test.cjs](../tests/checklistItemsAsText.test.cjs) | Os testes cobrem manutenção de identidade, duplicatas e o caso em que alteração do título gera remoção e inserção |
 
 Executamos, com apoio de IA, `node tests/checklistItemsAsText.test.cjs`:
 **22 testes passaram**. Em uma verificação isolada do helper, também confirmamos que

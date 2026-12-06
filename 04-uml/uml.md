@@ -73,10 +73,13 @@ Detalhamos HU03 e seus dois cenários em atividades e sequência.
 
 ### Arquivos e rastreabilidade
 
-| Artefato   | Fonte editável                                               | Visualização                                               |
-| ---------- | ------------------------------------------------------------ | ---------------------------------------------------------- |
-| Atividades | [atividades-criar-cartao.puml](atividades-criar-cartao.puml) | [atividades-criar-cartao.svg](atividades-criar-cartao.svg) |
-| Sequência  | [sequencia-criar-cartao.puml](sequencia-criar-cartao.puml)   | [sequencia-criar-cartao.svg](sequencia-criar-cartao.svg)   |
+| Artefato | Visualização |
+| --- | --- |
+| Atividades | [Diagrama de Atividades — Criar cartão](Diagramas/Diagrama%20de%20Atividades%20-%20Criar%20cart%C3%A3o.svg) |
+| Sequência | [Diagrama de Sequência](Diagramas/Diagrama%20de%20Sequ%C3%AAncia.svg) |
+
+Disponibilizamos os diagramas em SVG na pasta `Diagramas/`. As fontes `.puml`
+não estão incluídas nesta versão da entrega.
 
 Nos dois desenhos, representamos **RF03 / HU03 — Criar cartão**, relacionando:
 
@@ -125,27 +128,26 @@ de responsabilidades e instâncias existentes, não novas classes implementadas.
 
 ### Correspondências com a implementação
 
-Os links seguem a disposição local `eng-1/Salvo` e `eng-1/tp/wekan`. A referência
-é o mesmo commit-base dos demais diagramas.
+Os links apontam para os arquivos de código neste repositório. A referência da
+análise é o mesmo commit-base dos demais diagramas.
 
 | Elemento ou mensagem                          | Evidência concreta                                                                                                                                                                                                                                                                               |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Formulário e ação de confirmar                | [client/components/lists/listBody.jade](../../tp/wekan/client/components/lists/listBody.jade): template `addCardForm`, `textarea.js-card-title` e botão `type="submit"`                                                                                                                          |
-| Evento e comportamento do formulário          | [client/components/lists/listBody.js](../../tp/wekan/client/components/lists/listBody.js): `Template.listBody.events`, `submit(evt, tpl)` e `this.addCard = async (evt)`                                                                                                                         |
-| Normalização do título                        | [client/components/forms/multilineTitleChoice.js](../../tp/wekan/client/components/forms/multilineTitleChoice.js): `titlesFromComposer`; [models/lib/multilineTitles.js](../../tp/wekan/models/lib/multilineTitles.js): `creationTitles` e `titleSortIndexes`                                    |
-| Dados e inserção do cartão                    | [client/components/lists/listBody.js](../../tp/wekan/client/components/lists/listBody.js): `cardFields` e `await Cards.insertAsync(cardFields)`                                                                                                                                                  |
-| Número sugerido no cliente                    | [models/boards.js](../../tp/wekan/models/boards.js): `getNextCardNumber`, com ramo `!Meteor.isServer` baseado nos dados locais                                                                                                                                                                   |
-| Nome da mutação Meteor e resultado assíncrono | [packages/allow-deny/allow-deny.js](../../tp/wekan/packages/allow-deny/allow-deny.js): `_prefix = '/' + self._name + '/'`, `_callMutatorMethodAsync`, `applyAsync` e `returnServerResultPromise`; [models/cards.js](../../tp/wekan/models/cards.js): coleção `cards`                             |
-| Permissão de inserção                         | [server/permissions/cards.js](../../tp/wekan/server/permissions/cards.js): `Cards.allow` e `Cards.deny`; [server/lib/utils.js](../../tp/wekan/server/lib/utils.js): `allowIsBoardMemberWithWriteAccess`                                                                                          |
-| Esquema do documento                          | [models/cards.js](../../tp/wekan/models/cards.js): `Cards.attachSchema` e atributos do cartão; [server/main.js](../../tp/wekan/server/main.js): inicialização do Collection2                                                                                                                     |
-| Hooks e efeitos da criação                    | [server/models/cards.js](../../tp/wekan/server/models/cards.js): `Cards.before.insert`, controle da numeração e `Cards.after.insert`, com chamada a `cardCreation`                                                                                                                               |
-| Atualização visual e tratamento do formulário | [client/components/lists/listBody.js](../../tp/wekan/client/components/lists/listBody.js): `Filter.addException(_id)`, `saveTitleDraft`, `catch`, `finally` e `keepAddCardFormOpen`                                                                                                              |
-| Renderização reativa                          | [client/components/lists/listBody.jade](../../tp/wekan/client/components/lists/listBody.jade): `cardsWithLimit` e `minicard`; [server/publications/boards.js](../../tp/wekan/server/publications/boards.js): publicação `board` e seleção de cartões, com alternativa de carregamento por janela |
+| Formulário e ação de confirmar | [client/components/lists/listBody.jade](../client/components/lists/listBody.jade): template `addCardForm`, `textarea.js-card-title` e botão `type="submit"` |
+| Evento e comportamento do formulário | [client/components/lists/listBody.js](../client/components/lists/listBody.js): `Template.listBody.events`, `submit(evt, tpl)` e `this.addCard = async (evt)` |
+| Normalização do título | [client/components/forms/multilineTitleChoice.js](../client/components/forms/multilineTitleChoice.js): `titlesFromComposer`; [models/lib/multilineTitles.js](../models/lib/multilineTitles.js): `creationTitles` e `titleSortIndexes` |
+| Dados e inserção do cartão | [client/components/lists/listBody.js](../client/components/lists/listBody.js): `cardFields` e `await Cards.insertAsync(cardFields)` |
+| Número sugerido no cliente | [models/boards.js](../models/boards.js): `getNextCardNumber`, com ramo `!Meteor.isServer` baseado nos dados locais |
+| Nome da mutação Meteor e resultado assíncrono | [packages/allow-deny/allow-deny.js](../packages/allow-deny/allow-deny.js): `_prefix = '/' + self._name + '/'`, `_callMutatorMethodAsync`, `applyAsync` e `returnServerResultPromise`; [models/cards.js](../models/cards.js): coleção `cards` |
+| Permissão de inserção | [server/permissions/cards.js](../server/permissions/cards.js): `Cards.allow` e `Cards.deny`; [server/lib/utils.js](../server/lib/utils.js): `allowIsBoardMemberWithWriteAccess` |
+| Esquema do documento | [models/cards.js](../models/cards.js): `Cards.attachSchema` e atributos do cartão; [server/main.js](../server/main.js): inicialização do Collection2 |
+| Hooks e efeitos da criação | [server/models/cards.js](../server/models/cards.js): `Cards.before.insert`, controle da numeração e `Cards.after.insert`, com chamada a `cardCreation` |
+| Atualização visual e tratamento do formulário | [client/components/lists/listBody.js](../client/components/lists/listBody.js): `Filter.addException(_id)`, `saveTitleDraft`, `catch`, `finally` e `keepAddCardFormOpen` |
+| Renderização reativa | [client/components/lists/listBody.jade](../client/components/lists/listBody.jade): `cardsWithLimit` e `minicard`; [server/publications/boards.js](../server/publications/boards.js): publicação `board` e seleção de cartões, com alternativa de carregamento por janela |
 
 ## Diagrama de contexto
 
-- Fonte editável: [contexto.puml](contexto.puml).
-- Visualização: [contexto.svg](contexto.svg).
+- Visualização: [Diagrama de Contexto](Diagramas/Diagrama%20de%20Contexto.svg).
 - Objetivo: delimitar o WeKan e identificar pessoas e sistemas externos que
   interagem com o projeto, sem detalhar sua arquitetura interna.
 
@@ -171,27 +173,24 @@ confundido com o indicador `isAdmin` de uma participação em um quadro.
 
 ### Evidências no código
 
-Os caminhos são relativos à raiz do clone; os links locais seguem a disposição
-`eng-1/Salvo` e `eng-1/tp/wekan`. A referência é o mesmo commit-base da análise
-de classes. Para a entrega, os caminhos podem ser convertidos em links
-permanentes do repositório analisado.
+Os caminhos de código são relativos à raiz do clone e os links funcionam a
+partir desta pasta. A referência é o mesmo commit-base da análise de classes.
 
 | Comunicação ou decisão                 | Evidência                                                                                                                                                                                                                                                                                                                 |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Usuário solicita criação de quadro     | [client/components/boards/boardHeader.js](../../tp/wekan/client/components/boards/boardHeader.js): `createBoardSubmit` e chamadas de criação                                                                                                                                                                              |
-| Usuário cria lista, cartão e checklist | [client/components/swimlanes/swimlanes.js](../../tp/wekan/client/components/swimlanes/swimlanes.js), [client/components/lists/listBody.js](../../tp/wekan/client/components/lists/listBody.js) e [client/components/cards/checklists.js](../../tp/wekan/client/components/cards/checklists.js): formulários das histórias |
-| Administração da instância             | [server/permissions/settings.js](../../tp/wekan/server/permissions/settings.js): atualização condicionada a `user.isAdmin`; [server/publications/settings.js](../../tp/wekan/server/publications/settings.js): publicação `globalwebhooks` restrita ao administrador                                                      |
-| Preparação e envio de e-mail           | [server/notifications/emailQueue.js](../../tp/wekan/server/notifications/emailQueue.js): `emailOutbox` usa `EmailLocalization.sendEmail`; [server/lib/emailLocalization.js](../../tp/wekan/server/lib/emailLocalization.js): chamada a `Email.sendAsync`                                                                  |
-| Transporte SMTP configurável           | [server/lib/mailTransport.js](../../tp/wekan/server/lib/mailTransport.js): `smtpOptionsFromUrl` e `installMailTransport`; [server/models/settings.js](../../tp/wekan/server/models/settings.js): configuração de `mailServer` e `MAIL_URL`                                                                                |
-| Autenticação LDAP opcional             | [packages/wekan-ldap/server/loginHandler.js](../../tp/wekan/packages/wekan-ldap/server/loginHandler.js): `Accounts.registerLoginHandler('ldap', ...)`, verificação de `LDAP_ENABLE`, conexão, bind e busca no diretório                                                                                                   |
-| Autenticação OpenID Connect            | [packages/wekan-accounts-oidc/oidc.js](../../tp/wekan/packages/wekan-accounts-oidc/oidc.js): registro do serviço e `Meteor.loginWithOidc`; [packages/wekan-oidc/oidc_server.js](../../tp/wekan/packages/wekan-oidc/oidc_server.js): `OAuth.registerService` e troca do código por token                                   |
-| Preparação de webhook                  | [server/notifications/outgoing.js](../../tp/wekan/server/notifications/outgoing.js): `prepareOutgoingWebhook` prepara o conteúdo da integração                                                                                                                                                                            |
-| Entrega HTTP do webhook                | [server/notifications/storedWebhookHttp.js](../../tp/wekan/server/notifications/storedWebhookHttp.js): adaptador `sendStoredWebhook`; [server/lib/syncWebhookHttp.js](../../tp/wekan/server/lib/syncWebhookHttp.js): envio por `requestHttp` com método `POST`                                                            |
+| Usuário solicita criação de quadro | [client/components/boards/boardHeader.js](../client/components/boards/boardHeader.js): `createBoardSubmit` e chamadas de criação |
+| Usuário cria lista, cartão e checklist | [client/components/swimlanes/swimlanes.js](../client/components/swimlanes/swimlanes.js), [client/components/lists/listBody.js](../client/components/lists/listBody.js) e [client/components/cards/checklists.js](../client/components/cards/checklists.js): formulários das histórias |
+| Administração da instância | [server/permissions/settings.js](../server/permissions/settings.js): atualização condicionada a `user.isAdmin`; [server/publications/settings.js](../server/publications/settings.js): publicação `globalwebhooks` restrita ao administrador |
+| Preparação e envio de e-mail | [server/notifications/emailQueue.js](../server/notifications/emailQueue.js): `emailOutbox` usa `EmailLocalization.sendEmail`; [server/lib/emailLocalization.js](../server/lib/emailLocalization.js): chamada a `Email.sendAsync` |
+| Transporte SMTP configurável | [server/lib/mailTransport.js](../server/lib/mailTransport.js): `smtpOptionsFromUrl` e `installMailTransport`; [server/models/settings.js](../server/models/settings.js): configuração de `mailServer` e `MAIL_URL` |
+| Autenticação LDAP opcional | [packages/wekan-ldap/server/loginHandler.js](../packages/wekan-ldap/server/loginHandler.js): `Accounts.registerLoginHandler('ldap', ...)`, verificação de `LDAP_ENABLE`, conexão, bind e busca no diretório |
+| Autenticação OpenID Connect | [packages/wekan-accounts-oidc/oidc.js](../packages/wekan-accounts-oidc/oidc.js): registro do serviço e `Meteor.loginWithOidc`; [packages/wekan-oidc/oidc_server.js](../packages/wekan-oidc/oidc_server.js): `OAuth.registerService` e troca do código por token |
+| Preparação de webhook | [server/notifications/outgoing.js](../server/notifications/outgoing.js): `prepareOutgoingWebhook` prepara o conteúdo da integração |
+| Entrega HTTP do webhook | [server/notifications/storedWebhookHttp.js](../server/notifications/storedWebhookHttp.js): adaptador `sendStoredWebhook`; [server/lib/syncWebhookHttp.js](../server/lib/syncWebhookHttp.js): envio por `requestHttp` com método `POST` |
 
 ## Diagrama de pacotes
 
-- Fonte editável: [pacotes.puml](pacotes.puml).
-- Visualização: [pacotes.svg](pacotes.svg).
+- Visualização: [Diagrama de Pacotes](Diagramas/Diagrama%20de%20Pacotes.svg).
 - Objetivo: representar a organização do código e uma seleção de dependências
   entre diretórios que participam do funcionamento das histórias.
 
@@ -207,25 +206,25 @@ permanentes do repositório analisado.
 
 ### Dependências e evidências
 
-Os links seguem a disposição local `eng-1/Salvo` e `eng-1/tp/wekan`. A referência
+Os links apontam para os arquivos deste repositório. A referência da análise
 é o mesmo commit-base dos outros diagramas. Cada linha apresenta um testemunho
 concreto da dependência, não um levantamento exaustivo de todos os imports.
 
 | ID  | Dependência            | Arquivo de origem e módulo utilizado                                                                                                                                                                                                                                                   |
 | --- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| D01 | `client/` → `models/`  | [client/components/boards/boardHeader.js](../../tp/wekan/client/components/boards/boardHeader.js) importa `/models/boards`                                                                                                                                                             |
-| D02 | `client/` → `imports/` | [client/components/cards/checklists.js](../../tp/wekan/client/components/cards/checklists.js) importa `/imports/reactiveCache` e `/imports/i18n`                                                                                                                                       |
-| D03 | `client/` → `config/`  | [client/imports.js](../../tp/wekan/client/imports.js) importa `/config/accounts`, `/config/const` e `/config/router`                                                                                                                                                                   |
-| D04 | `server/` → `models/`  | [server/models/boards.js](../../tp/wekan/server/models/boards.js) importa `/models/boards`, `/models/cards`, `/models/lists` e `/models/swimlanes`                                                                                                                                     |
-| D05 | `server/` → `imports/` | [server/imports.js](../../tp/wekan/server/imports.js) importa `/imports/startup/shared-models` e `/imports/reactiveCache`                                                                                                                                                              |
-| D06 | `server/` → `config/`  | [server/imports.js](../../tp/wekan/server/imports.js) importa `/config/accounts`, `/config/const` e `/config/models`                                                                                                                                                                   |
-| D07 | `models/` → `imports/` | [models/boards.js](../../tp/wekan/models/boards.js) importa `/imports/reactiveCache`                                                                                                                                                                                                   |
-| D08 | `imports/` → `models/` | [imports/startup/shared-models.js](../../tp/wekan/imports/startup/shared-models.js) importa `/models/boards`, `/models/lists`, `/models/cards` e `/models/checklists`; [imports/reactiveCache.js](../../tp/wekan/imports/reactiveCache.js) também acessa coleções por `require` adiado |
-| D09 | `models/` → `config/`  | [models/boards.js](../../tp/wekan/models/boards.js) importa constantes de `/config/const`                                                                                                                                                                                              |
-| D10 | `config/` → `models/`  | [config/router.js](../../tp/wekan/config/router.js) importa `/models/settings` e políticas de `/models/lib/`                                                                                                                                                                           |
-| D11 | `config/` → `imports/` | [config/router.js](../../tp/wekan/config/router.js) importa `/imports/reactiveCache` e `/imports/i18n`                                                                                                                                                                                 |
-| D12 | `config/` → `client/`  | [config/router.js](../../tp/wekan/config/router.js) importa `/client/lib/escapeActions`, `/client/lib/filter` e `/client/lib/utils`                                                                                                                                                    |
-| D13 | `models/` → `server/`  | [models/boards.js](../../tp/wekan/models/boards.js) importa `pullMemberById` de [server/lib/removeMember.js](../../tp/wekan/server/lib/removeMember.js), um helper puro sem imports Meteor ou de coleções                                                                              |
+| D01 | `client/` → `models/` | [client/components/boards/boardHeader.js](../client/components/boards/boardHeader.js) importa `/models/boards` |
+| D02 | `client/` → `imports/` | [client/components/cards/checklists.js](../client/components/cards/checklists.js) importa `/imports/reactiveCache` e `/imports/i18n` |
+| D03 | `client/` → `config/` | [client/imports.js](../client/imports.js) importa `/config/accounts`, `/config/const` e `/config/router` |
+| D04 | `server/` → `models/` | [server/models/boards.js](../server/models/boards.js) importa `/models/boards`, `/models/cards`, `/models/lists` e `/models/swimlanes` |
+| D05 | `server/` → `imports/` | [server/imports.js](../server/imports.js) importa `/imports/startup/shared-models` e `/imports/reactiveCache` |
+| D06 | `server/` → `config/` | [server/imports.js](../server/imports.js) importa `/config/accounts`, `/config/const` e `/config/models` |
+| D07 | `models/` → `imports/` | [models/boards.js](../models/boards.js) importa `/imports/reactiveCache` |
+| D08 | `imports/` → `models/` | [imports/startup/shared-models.js](../imports/startup/shared-models.js) importa `/models/boards`, `/models/lists`, `/models/cards` e `/models/checklists`; [imports/reactiveCache.js](../imports/reactiveCache.js) também acessa coleções por `require` adiado |
+| D09 | `models/` → `config/` | [models/boards.js](../models/boards.js) importa constantes de `/config/const` |
+| D10 | `config/` → `models/` | [config/router.js](../config/router.js) importa `/models/settings` e políticas de `/models/lib/` |
+| D11 | `config/` → `imports/` | [config/router.js](../config/router.js) importa `/imports/reactiveCache` e `/imports/i18n` |
+| D12 | `config/` → `client/` | [config/router.js](../config/router.js) importa `/client/lib/escapeActions`, `/client/lib/filter` e `/client/lib/utils` |
+| D13 | `models/` → `server/` | [models/boards.js](../models/boards.js) importa `pullMemberById` de [server/lib/removeMember.js](../server/lib/removeMember.js), um helper puro sem imports Meteor ou de coleções |
 
 ### Relação com as histórias
 
@@ -254,8 +253,7 @@ concreto da dependência, não um levantamento exaustivo de todos os imports.
 
 ## Diagrama de classes de domínio
 
-- Fonte editável: [classes.puml](classes.puml).
-- Visualização: [classes.svg](classes.svg).
+- Visualização: [Diagrama de Classes — WeKan](Diagramas/Diagrama%20de%20Classes%20-%20Wekan.svg).
 - Natureza: abstração de domínio fundamentada em documentos, estruturas
   incorporadas e helpers reais. Não representa classes JavaScript tradicionais,
   um esquema completo do banco ou todas as funcionalidades do WeKan.
@@ -281,28 +279,26 @@ concreto da dependência, não um levantamento exaustivo de todos os imports.
 
 ### Correspondências com o código
 
-Os links abaixo pressupõem a disposição local `eng-1/Salvo` e `eng-1/tp/wekan`.
-Ao organizar nosso repositório de entrega, precisamos ajustar os caminhos ou substituí-los por
-links permanentes para o commit analisado. Os símbolos indicados são a principal
-referência; números de linha podem mudar.
+Os links abaixo apontam para o código neste repositório. Os símbolos indicados
+são a principal referência; números de linha podem mudar.
 
 | Elemento ou relação    | Evidência concreta                                                                                                                                                                                                | Interpretação no diagrama                                                                                 |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Usuário                | [models/users.js](../../tp/wekan/models/users.js): `const Users = Meteor.users`, esquema `username` e `createdAt`                                                                                                 | Documento da coleção de usuários do Meteor                                                                |
-| Quadro                 | [models/boards.js](../../tp/wekan/models/boards.js): `Mongo.Collection('boards')`, `title`, `permission`, `archived`                                                                                              | Documento central do quadro                                                                               |
-| Participação no quadro | [models/boards.js](../../tp/wekan/models/boards.js): `members`, `members.$.userId`, `isAdmin`, `isActive`, `isReadOnly`, `isCommentOnly`                                                                          | Cada participação é um objeto incorporado ao quadro, relacionado a um usuário; não possui coleção própria |
-| Etiqueta               | [models/boards.js](../../tp/wekan/models/boards.js): `labels.$._id`, `labels.$.name`, `labels.$.color`                                                                                                            | Etiqueta local incorporada ao quadro; `name` é opcional                                                   |
-| Raia                   | [models/swimlanes.js](../../tp/wekan/models/swimlanes.js): coleção `swimlanes` e campo `boardId`                                                                                                                  | Uma raia pertence a um quadro                                                                             |
-| Lista                  | [models/lists.js](../../tp/wekan/models/lists.js): coleção `lists`, `boardId`, `swimlaneId`                                                                                                                       | Pertence ao quadro; referência explícita à raia é opcional por compatibilidade                            |
-| Cartão                 | [models/cards.js](../../tp/wekan/models/cards.js): coleção `cards`, `listId`, `swimlaneId`, `title`                                                                                                               | Referência à lista é opcional no esquema; a raia é exigida; `title` é opcional no esquema                 |
-| Usuário–Cartão         | [models/cards.js](../../tp/wekan/models/cards.js): `members` é um array de IDs de usuários                                                                                                                        | Associação muitos-para-muitos de membros do cartão, distinta da participação no quadro                    |
-| Cartão–Etiqueta        | [models/cards.js](../../tp/wekan/models/cards.js): `labelIds`                                                                                                                                                     | Cartão pode receber várias etiquetas e uma etiqueta pode classificar vários cartões                       |
-| Checklist              | [models/checklists.js](../../tp/wekan/models/checklists.js): coleção `checklists`, `cardId`, `title`, `sort`                                                                                                      | Cada checklist pertence a um cartão                                                                       |
-| Item de checklist      | [models/checklistItems.js](../../tp/wekan/models/checklistItems.js): coleção `checklistItems`, `checklistId`, `isFinished`, `assigneeId`                                                                          | Cada item pertence a uma checklist e pode ter um responsável                                              |
-| Comentário             | [models/cardComments.js](../../tp/wekan/models/cardComments.js): coleção `card_comments`, `cardId`, `text`, `createdAt`, `userId`                                                                                 | Comentário vinculado ao cartão, com referência ao autor                                                   |
-| Autor ausente          | [models/lib/userDeletionCleanup.js](../../tp/wekan/models/lib/userDeletionCleanup.js): comentários são preservados quando o usuário é excluído                                                                    | O vínculo com um usuário existente tem multiplicidade `0..1`, ainda que o `userId` permaneça armazenado   |
-| Anexo                  | [models/attachments.js](../../tp/wekan/models/attachments.js): `FilesCollection`, `collectionName: 'attachments'`, `fileObj.name` e `fileObj.userId`                                                              | Documento de metadados gerenciado por Meteor-Files; não confundir com os bytes do arquivo                 |
-| Quadro/Cartão–Anexo    | [models/lib/attachmentMeta.js](../../tp/wekan/models/lib/attachmentMeta.js): `buildCardAttachmentMeta`; [models/lib/attachmentUploadAuth.js](../../tp/wekan/models/lib/attachmentUploadAuth.js): `uploadDecision` | `meta.boardId` identifica o quadro; `meta.cardId` pode faltar em imagens do próprio quadro                |
+| Usuário | [models/users.js](../models/users.js): `const Users = Meteor.users`, esquema `username` e `createdAt` | Documento da coleção de usuários do Meteor |
+| Quadro | [models/boards.js](../models/boards.js): `Mongo.Collection('boards')`, `title`, `permission`, `archived` | Documento central do quadro |
+| Participação no quadro | [models/boards.js](../models/boards.js): `members`, `members.$.userId`, `isAdmin`, `isActive`, `isReadOnly`, `isCommentOnly` | Cada participação é um objeto incorporado ao quadro, relacionado a um usuário; não possui coleção própria |
+| Etiqueta | [models/boards.js](../models/boards.js): `labels.$._id`, `labels.$.name`, `labels.$.color` | Etiqueta local incorporada ao quadro; `name` é opcional |
+| Raia | [models/swimlanes.js](../models/swimlanes.js): coleção `swimlanes` e campo `boardId` | Uma raia pertence a um quadro |
+| Lista | [models/lists.js](../models/lists.js): coleção `lists`, `boardId`, `swimlaneId` | Pertence ao quadro; referência explícita à raia é opcional por compatibilidade |
+| Cartão | [models/cards.js](../models/cards.js): coleção `cards`, `listId`, `swimlaneId`, `title` | Referência à lista é opcional no esquema; a raia é exigida; `title` é opcional no esquema |
+| Usuário–Cartão | [models/cards.js](../models/cards.js): `members` é um array de IDs de usuários | Associação muitos-para-muitos de membros do cartão, distinta da participação no quadro |
+| Cartão–Etiqueta | [models/cards.js](../models/cards.js): `labelIds` | Cartão pode receber várias etiquetas e uma etiqueta pode classificar vários cartões |
+| Checklist | [models/checklists.js](../models/checklists.js): coleção `checklists`, `cardId`, `title`, `sort` | Cada checklist pertence a um cartão |
+| Item de checklist | [models/checklistItems.js](../models/checklistItems.js): coleção `checklistItems`, `checklistId`, `isFinished`, `assigneeId` | Cada item pertence a uma checklist e pode ter um responsável |
+| Comentário | [models/cardComments.js](../models/cardComments.js): coleção `card_comments`, `cardId`, `text`, `createdAt`, `userId` | Comentário vinculado ao cartão, com referência ao autor |
+| Autor ausente | [models/lib/userDeletionCleanup.js](../models/lib/userDeletionCleanup.js): comentários são preservados quando o usuário é excluído | O vínculo com um usuário existente tem multiplicidade `0..1`, ainda que o `userId` permaneça armazenado |
+| Anexo | [models/attachments.js](../models/attachments.js): `FilesCollection`, `collectionName: 'attachments'`, `fileObj.name` e `fileObj.userId` | Documento de metadados gerenciado por Meteor-Files; não confundir com os bytes do arquivo |
+| Quadro/Cartão–Anexo | [models/lib/attachmentMeta.js](../models/lib/attachmentMeta.js): `buildCardAttachmentMeta`; [models/lib/attachmentUploadAuth.js](../models/lib/attachmentUploadAuth.js): `uploadDecision` | `meta.boardId` identifica o quadro; `meta.cardId` pode faltar em imagens do próprio quadro |
 
 ### Operações selecionadas
 

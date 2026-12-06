@@ -152,10 +152,10 @@ agrupar os passos necessários à realização da tarefa.
 | RF04      | HU04     | CA04.1 e CA04.2 | UC04 — Criar checklist |
 
 As diretrizes dos diagramas estão em [04-uml/uml.md](../04-uml/uml.md).
-Incluímos no diagrama de classes, em `04-uml/classes.puml`,
+Incluímos no [diagrama de classes](../04-uml/Diagramas/Diagrama%20de%20Classes%20-%20Wekan.svg)
 um contexto estrutural além das quatro histórias, sem alterar o escopo funcional.
 HU03 e seus dois cenários também possuem detalhamento nos diagramas de
-[atividades](../04-uml/atividades-criar-cartao.puml) e [sequência](../04-uml/sequencia-criar-cartao.puml), com correspondências e limites
+[atividades](../04-uml/Diagramas/Diagrama%20de%20Atividades%20-%20Criar%20cart%C3%A3o.svg) e [sequência](../04-uml/Diagramas/Diagrama%20de%20Sequ%C3%AAncia.svg), com correspondências e limites
 explicados em `04-uml/uml.md`.
 
 ## Evidências e estado da validação

@@ -29,7 +29,7 @@ literais.
   contato? Estamos com dificuldades de entender o funcionamento dele”.
 
 **Resultados utilizados:** utilizamos as explicações sobre quadro, lista,
-cartão, checklist e raia no [guia de uso](../Documentação/documentacao.md).
+cartão, checklist e raia em um guia de uso, não incluído nesta versão do repositório.
 Contamos com apoio da IA na instalação das ferramentas e no diagnóstico de
 falhas de cache, carregamento e execução. Após tentativas sem sucesso e pressão
 de memória, passamos a utilizar limites de CPU, memória e swap.
