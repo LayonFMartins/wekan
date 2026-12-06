@@ -205,9 +205,13 @@ require(path.join(tool, "tools/utils/fiber-helpers")).makeGlobalAsyncLocalStorag
         exports
       };
     }
+    const { resolvePackageModule } = require('./meteor-package-modules.cjs');
+    const meteorRequire = Package.modules.meteorInstall({});
     const resolve = Module._resolveFilename;
     Module._resolveFilename = function (id, parent, ...args) {
       if (id.startsWith('meteor/') && Package[id.slice(7)]) return path.join(state, 'meteor', id.slice(7) + '.js');
+      const packageModule = resolvePackageModule(id, Package, meteorRequire, state, require.cache);
+      if (packageModule) return packageModule;
       if (id.startsWith('/') && !id.startsWith(root + '/') && (fs.existsSync(root + id) || fs.existsSync(root + id + '.js'))) id = root + id;
       return resolve.call(this, id, parent, ...args);
     };

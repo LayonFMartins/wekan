@@ -10,7 +10,8 @@ const {
   ResolverFactory,
   CachedInputFileSystem
 } = require(path.join(root, 'node_modules/enhanced-resolve'));
-const alias = require(path.join(root, 'node_modules/@meteorjs/rspack/lib/meteorRspackHelpers')).makeWebNodeBuiltinsAlias();
+const { browserAliases, sourceStyles } = require('./browser-assets.cjs');
+const alias = browserAliases(root);
 const resolver = ResolverFactory.createResolver({
   fileSystem: new CachedInputFileSystem(fs, 0),
   useSyncFileSystemCalls: true,
@@ -71,7 +72,7 @@ function moduleCode(id, parent) {
   if (cached && cached.stamp === stamp) return cached.value;
   let src = fs.readFileSync(file, 'utf8'),
     code;
-  if (file.endsWith('.json')) code = 'module.exports=' + src;else if (file.endsWith('.css')) code = `const s=document.createElement('style');s.textContent=${JSON.stringify(src)};document.head.appendChild(s);`;else if (file.endsWith('.jade')) code = require(path.join(root, 'npm-packages/meteor-jade-loader')).call({
+  if (file.endsWith('.json')) code = 'module.exports=' + src;else if (file.endsWith('.css')) code = `const s=document.createElement('style');s.textContent=${JSON.stringify(sourceStyles(src, file, root, new URL(process.env.ROOT_URL).pathname.replace(/\/+$/, '')))};document.head.appendChild(s);`;else if (file.endsWith('.jade')) code = require(path.join(root, 'npm-packages/meteor-jade-loader')).call({
     resourcePath: file
   }, src);else code = transform(src, file);
   access.register(rel, code);
