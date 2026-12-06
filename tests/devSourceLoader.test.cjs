@@ -26,6 +26,10 @@ assert.throws(() => access.authorize(null));
 console.log('  ok - only declared client imports and registered parents are accepted');
 
 assert.equal(access.file(path.join(root, 'models/cards.js')), 'models/cards.js');
+access.register('client/imports.js', 'require("/sandstorm");');
+access.authorize('/sandstorm', 'client/imports.js');
+assert.equal(access.file(path.join(root, 'sandstorm.js')), 'sandstorm.js');
+assert.throws(() => access.authorize('/sandstorm', 'invented-parent.js'));
 assert.equal(access.file(path.join(root, 'server/lib/cardCopyHelpers.js')), 'server/lib/cardCopyHelpers.js');
 for (const file of ['server/main.js', 'models/attachments.server.js', 'package.json', '.meteor/packages']) {
   assert.throws(() => access.file(path.join(root, file)), /outside the client/);
