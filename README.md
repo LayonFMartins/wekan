@@ -78,9 +78,6 @@ No menu, selecione **Setup → Install dependencies**. A instalação pode solic
 permissão de administrador e realizar downloads. Não selecione as opções de
 release ou publicação para executar o trabalho.
 
-> Antes da integração da PR, utilize a versão em revisão: a clonagem padrão
-> obtém a `main`, que só terá a intervenção após o merge.
-
 ### 2. Iniciar a aplicação
 
 Após instalar as dependências, execute os comandos abaixo na raiz do clone,
